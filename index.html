@@ -1,0 +1,141 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marc's Exquisite | Clothing Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="authPage" class="auth-page">
+    <div class="auth-image">
+      <h2>MARC'S <i>CLOTHING LINE</i></h2>
+      <p>Timeless pieces for modern living.</p>
+    </div>
+
+    <div class="auth-box">
+      <div id="loginBox">
+        <p class="eyebrow">WELCOME BACK</p>
+        <h1>Dress with <i>intention.</i></h1>
+        <form id="loginForm">
+          <label for="loginEmail">Email address</label>
+          <input id="loginEmail" type="email" placeholder="you@example.com" required>
+
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" placeholder="At least 6 characters" minlength="6" required>
+
+          <p id="loginError" class="error"></p>
+          <button type="submit">Sign in <span>→</span></button>
+        </form>
+
+        <p class="switch">New here?
+          <button class="link-button" onclick="showSignup()">Create an account</button>
+        </p>
+      </div>
+
+      <div id="signupBox" class="hidden">
+        <button class="back" onclick="showLogin()">← Back to sign in</button>
+        <p class="eyebrow">JOIN AND LOOK STUNNING</p>
+        <h1>Create your <i>account.</i></h1>
+
+        <form id="signupForm">
+          <label for="name">Full name</label>
+          <input id="name" type="text" placeholder="Your name" required>
+
+          <label for="signupEmail">Email address</label>
+          <input id="signupEmail" type="email" placeholder="you@example.com" required>
+
+          <label for="signupPassword">Password</label>
+          <input id="signupPassword" type="password" placeholder="At least 6 characters" minlength="6" required>
+
+          <p id="signupError" class="error"></p>
+          <button type="submit">Create account <span>→</span></button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div id="website" class="hidden">
+    <div class="announcement">Free shipping on orders over $150</div>
+
+    <header>
+      <a href="#" class="logo">MARC'S <i>CLOTHING</i></a>
+      <nav>
+        <a href="#shop">Shop</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="cart-btn" onclick="openCart()">Bag (<span id="cartCount">0</span>)</button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">SPRING / SUMMER 2026</p>
+          <h1>Quietly <i>confident.</i></h1>
+          <p>Refined wardrobe essentials designed to be worn well and loved longer.</p>
+          <a href="#shop" class="shop-now">Shop collection →</a>
+        </div>
+      </section>
+
+      <section id="shop" class="shop">
+        <p class="eyebrow">NEW ARRIVALS</p>
+        <h2>Selected for now.</h2>
+
+        <div class="filters">
+          <button class="active" onclick="filterProducts('All', this)">All</button>
+          <button onclick="filterProducts('Outerwear', this)">Outerwear</button>
+          <button onclick="filterProducts('Tops', this)">Tops</button>
+          <button onclick="filterProducts('Bottoms', this)">Bottoms</button>
+        </div>
+
+        <div id="products" class="products"></div>
+      </section>
+
+      <section id="about" class="about">
+        <div class="about-image"></div>
+        <div class="about-text">
+          <p class="eyebrow">OUR STORY</p>
+          <h2>Less, but <i>better.</i></h2>
+          <p>
+            Atelier Noir creates thoughtful clothing with quality materials,
+            timeless silhouettes, and a focus on the pieces you reach for most.
+          </p>
+          <a href="#contact">Learn more →</a>
+        </div>
+      </section>
+
+      <section id="contact" class="newsletter">
+        <p class="eyebrow">STAY IN THE KNOW</p>
+        <h2>Good things, <i>occasionally.</i></h2>
+        <form id="newsletterForm">
+          <input id="newsletterEmail" type="email" placeholder="Your email address" required>
+          <button type="submit">Subscribe →</button>
+        </form>
+        <p id="newsletterMessage"></p>
+      </section>
+    </main>
+
+    <footer>
+      <span class="logo">MARC'S <i>CLOTHING</i></span>
+      <p>© 2026 Marc's Collection. Designed with intention.</p>
+    </footer>
+  </div>
+
+  <aside id="cart" class="cart">
+    <div class="cart-header">
+      <h2>Your bag</h2>
+      <button onclick="closeCart()">×</button>
+    </div>
+    <div id="cartItems"></div>
+    <div class="cart-footer">
+      <p>Total <strong id="total">$0</strong></p>
+      <button onclick="checkout()">Secure checkout →</button>
+    </div>
+  </aside>
+
+  <div id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
